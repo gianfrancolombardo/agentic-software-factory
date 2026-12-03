@@ -1,0 +1,26 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile the Python scripts
+        run: python3 -m py_compile skills/compute-risk-tier/risk_tier.py skills/measure-flow/metrics_report.py
+      - name: Check the shell script syntax
+        run: bash -n skills/sign-tests-by-sha/gate.sh
+      - name: State diagram in docs matches the script
+        run: python3 .github/scripts/check_diagram.py
+      - name: Relative links resolve
+        run: python3 .github/scripts/check_links.py

@@ -1,0 +1,32 @@
+# Copy to openspec/config.yaml (or merge). OpenSpec injects these rules when generating each artifact.
+schema: spec-driven
+
+context: |
+  This repo uses a software factory of agents. Each change has one state: the last
+  line of openspec/changes/<id>/metrics.jsonl. Read .factory/decisions.md before
+  you propose anything. proposal.md is the brief: the human approves it before
+  the specs, design and tasks are written, and scope does not change after that.
+
+rules:
+  proposal:
+    - "Follow Why, What Changes, Capabilities and Impact. Keep the same scope as the approved brief: criteria, out of scope and resolved doubts."
+    - "Each section in short sentences or bullets. No long paragraphs."
+    - "Do not propose how to implement it unless the brief requires it."
+  specs:
+    - "One requirement per acceptance criterion, each with a happy scenario and at least one error or edge scenario."
+    - "End each scenario with 'Test level: unit' (logic), 'integration' (database, external API, queue) or 'e2e' (only critical flows or T2)."
+    - "Describe behavior, not code."
+  design:
+    - "Only if there is more than one real path, a migration, or a contract that changes. Otherwise, one line that says so."
+  tasks:
+    - "For each scenario, a code task and a test task at its level, in any order."
+    - "On a bugfix, the first task is a test that reproduces the failure and fails."
+
+operations:
+  apply:
+    guidance:
+      - "The smallest change that meets the spec. Reuse what exists."
+      - "If a product decision appears, stop and hand it back."
+  archive:
+    guidance:
+      - "The archive commit touches only openspec/."

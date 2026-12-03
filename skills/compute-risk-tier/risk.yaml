@@ -1,0 +1,76 @@
+# Example risk policy. Copy to .factory/risk.yaml and adapt it to your project.
+# The highest matching tier wins. Agents may raise the tier (--min-tier), never lower it.
+
+# Paths that do not count as application code when measuring size.
+not_application:
+  - "**/tests/**"
+  - "**/test_*.py"
+  - "**/*.test.*"
+  - "docs/**"
+  - "**/*.md"
+  - "specs/**"
+  - "openspec/**"
+
+# T0: if the entire diff falls here, no reviewer is needed. Tests are NOT here:
+# a test-only change is T1, because weakening a test is how a bug gets in.
+t0_if_all_in:
+  - "docs/**"
+  - "**/*.md"
+  - "specs/**"
+  - "openspec/**"
+
+# T0 also for a small change in low-risk files you list (e.g. admin screens).
+t0_small:
+  files: []          # e.g. ["**/admin.py"]
+  max_files: 0       # e.g. 8
+
+# T2: full review, and the human looks at the flagged areas.
+t2_paths:
+  # The factory's own controls: an agent must not loosen its own gate. Pair with CODEOWNERS.
+  - ".factory/**"
+  - "AGENTS.md"
+  - "skills/**"
+  - "**/gate.cmds"
+  - "**/risk.yaml"
+  - ".github/CODEOWNERS"
+  - "**/migrations/**"
+  - "**/settings*.py"
+  - "**/requirements*.txt"
+  - "**/pyproject.toml"
+  - "**/package.json"
+  - "**/package-lock.json"
+  - "**/yarn.lock"
+  - "**/pnpm-lock.yaml"
+  - "**/poetry.lock"
+  - "**/Pipfile.lock"
+  - "**/Cargo.lock"
+  - "**/go.sum"
+  - ".github/**"
+  - "infra/**"
+  - "Dockerfile*"
+  - "docker-compose*"
+  - "**/auth/**"
+  - "**/permissions*"
+
+# Sensitive domains of YOUR business: money, personal data, certifications.
+t2_domains: []       # e.g. ["**/billing/**", "**/payments/**"]
+
+t2_size:
+  app_files_over: 10
+  app_lines_over: 400
+
+# Tests: deleting a test file, or removing more assertions than you add in a test file, is T2.
+test_files:
+  - "**/tests/**"
+  - "**/test_*.py"
+  - "**/*_test.*"
+  - "**/*.test.*"
+  - "**/*.spec.*"
+assert_regex: "\\bassert|self\\.assert|expect\\(|\\.should|def test_|\\bit\\(|\\btest\\("
+
+# Signals in added lines.
+t2_patterns:
+  - name: mass delete
+    regex: "\\.delete\\(|DELETE FROM|TRUNCATE"
+  - name: raw SQL
+    regex: "\\.raw\\(|execute\\("

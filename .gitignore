@@ -1,0 +1,15 @@
+# caches and editor junk
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.swp
+*~
+
+# local environments and secrets (never commit these)
+.venv/
+venv/
+.env
+.env.*
+*.pem
+node_modules/

@@ -1,0 +1,8 @@
+# Copy to .github/CODEOWNERS and turn on "Require review from Code Owners"
+# in the branch protection of the base branch. Agents are never code owners.
+/.factory/          @your-org/humans
+/AGENTS.md          @your-org/humans
+/skills/            @your-org/humans
+/.github/CODEOWNERS @your-org/humans
+gate.cmds           @your-org/humans
+risk.yaml           @your-org/humans

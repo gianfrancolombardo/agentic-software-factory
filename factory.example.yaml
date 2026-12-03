@@ -1,0 +1,79 @@
+# Copy to .factory/factory.yaml in your repo. create-agent-team fills this in with you.
+factory:
+  name: my-factory
+  size: solo                 # solo | small | large
+  repo: org/repo
+  base_branch: main          # where pull requests land
+  environments: [staging, production]  # each promotion asks for OK with format (c)
+  spec_engine: openspec      # openspec (default) | spec-kit | <other with an adapter in skills/write-spec/engines/>
+
+# Where the state of each change is stored. No new infrastructure: use the tracker
+# the team already has, or a file if there is none.
+tracker:
+  type: github               # github | jira | linear | none
+  # Coarse ticket status or board column. The exact factory state is stored
+  # separately (see `exact` below) so you do not need eleven statuses in the tracker.
+  statuses:
+    Intake: "Backlog"
+    Writing the brief: "In Progress"
+    Brief awaiting OK: "In Progress"
+    Writing the spec: "In Progress"
+    Building with tests: "In Progress"
+    Tests running: "In Progress"
+    In review: "In Review"
+    Archiving the spec: "In Review"
+    Ready to merge: "In Review"
+    "Integrated, awaiting deploy": "Done"
+    In production: "Done"
+    Decision pending: "In Progress"
+    Blocked: "Blocked"
+    Discarded: "Cancelled"
+  # Where the exact factory state shows on the ticket: one label per state, replaced on each move
+  # (no comment per transition). The one internal history is metrics.jsonl, with evidence per line.
+  #   label    a label such as factory:in-review (github, linear, jira)
+  #   field    a custom field (jira); set `field` to its name
+  exact: label
+  field: ""
+
+metrics:
+  log: openspec/changes/<id>/metrics.jsonl   # the one history: a line per transition, with evidence (skills/measure-flow)
+  # post-merge times come from the tracker history (omitted when type is none)
+  report: weekly                 # Chief of staff routine; paused at creation
+
+tests:
+  commands: .factory/gate.cmds   # one command per line, on HEAD with the base included
+  runs_on: ci                    # ci (default when the repo has CI: a required check) | test-runner | developer (gate.sh)
+  secrets: auto                  # gate.sh --secrets: auto (gitleaks, else regex) | regex | off. A secret blocks the signature
+  audit: auto                    # gate.sh --audit: auto (pip-audit, npm audit when a manifest changed) | off
+  audit_cmd: ""                  # gate.sh --audit-cmd: your own audit; exit 1 = finding (T2), other non-zero = tool error (no T2)
+  test_files: ""                 # gate.sh --test-files (ERE); empty = default (tests/, test_*, *_test.*, *.test.*, *.spec.*)
+  source_files: ""               # gate.sh --source-files (ERE); empty = default code extensions
+  # T2 only. sast_cmd: empty = semgrep scan --config auto --baseline-commit <base> --severity ERROR --error
+  sast_cmd: ""                   # exit 0 none, 1 high finding, other or missing = tool error
+  mutation_cmd: ""               # evidence, not a gate. $CHANGED_SOURCES = changed source files, comma separated. Examples:
+                                 #   JS/TS: npx stryker run --mutate "$CHANGED_SOURCES"
+                                 #   Python: mutmut run && mutmut results   (scope it in [tool.mutmut] of pyproject.toml)
+                                 #   Java: mvn test-compile org.pitest:pitest-maven:mutationCoverage   (targetClasses in the pom)
+
+risk:
+  rules: .factory/risk.yaml
+
+merge:
+  auto_t0: false                 # off by default; auto-merge to base_branch only on T0, and only after a clean shadow window
+  t0_shadow_mode: true           # default: record would-have-auto-merged in metrics.jsonl; the human still approves
+
+human:
+  always:                        # nobody does these without an explicit OK
+    - approve_brief
+    - merge_t1_t2
+    - deploy_to_any_environment
+    - run_against_real_data
+    - external_messages          # comments on the tracker, chat, published reviews
+  authors_always_human: []       # pull requests from these people always need a human OK, even on T0
+
+roles:
+  core: [chief-of-staff, developer, test-runner, reviewer]
+  optional: []                   # project-lead | production-watcher | designer | copywriter | <your own, see agents/optional/README.md>
+
+memory:
+  decisions: .factory/decisions.md

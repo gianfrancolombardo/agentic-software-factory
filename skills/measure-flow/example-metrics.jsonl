@@ -1,0 +1,18 @@
+{"ts":"2026-11-20T09:00:00+01:00","change":"add-export-button","from":null,"to":"Intake","by":"chief-of-staff"}
+{"ts":"2026-11-20T09:10:00+01:00","change":"add-export-button","from":"Intake","to":"Writing the brief","by":"chief-of-staff","tokens":800}
+{"ts":"2026-11-20T10:00:00+01:00","change":"add-export-button","from":"Writing the brief","to":"Brief awaiting OK","by":"developer","tokens":20000}
+{"ts":"2026-11-20T13:00:00+01:00","change":"add-export-button","from":"Brief awaiting OK","to":"Writing the spec","by":"human"}
+{"ts":"2026-11-20T14:00:00+01:00","change":"add-export-button","from":"Writing the spec","to":"Building with tests","by":"developer","tokens":15000}
+{"ts":"2026-11-20T16:00:00+01:00","change":"add-export-button","from":"Building with tests","to":"Tests running","by":"developer","tokens":40000}
+{"ts":"2026-11-20T16:30:00+01:00","change":"add-export-button","from":"Tests running","to":"Building with tests","by":"test-runner"}
+{"ts":"2026-11-20T17:00:00+01:00","change":"add-export-button","from":"Building with tests","to":"Tests running","by":"developer","tokens":5000}
+{"ts":"2026-11-20T17:25:00+01:00","change":"add-export-button","from":"Tests running","to":"In review","by":"test-runner","tier":"T2","tokens":1000,"evidence":"gate-report a1b2c3d pass"}
+{"ts":"2026-11-20T18:25:00+01:00","change":"add-export-button","from":"In review","to":"Building with tests","by":"reviewer","tier":"T2","tokens":30000}
+{"ts":"2026-11-21T09:00:00+01:00","change":"add-export-button","from":"Building with tests","to":"Tests running","by":"developer","tokens":4000}
+{"ts":"2026-11-21T09:25:00+01:00","change":"add-export-button","from":"Tests running","to":"In review","by":"test-runner","tier":"T2","evidence":"gate-report a1b2c3d pass"}
+{"ts":"2026-11-21T09:45:00+01:00","change":"add-export-button","from":"In review","to":"Archiving the spec","by":"reviewer","tier":"T2","tokens":6000,"evidence":"review-report APPROVE on a1b2c3d"}
+{"ts":"2026-11-21T10:00:00+01:00","change":"add-export-button","from":"Archiving the spec","to":"Ready to merge","by":"developer","tokens":2000,"evidence":"openspec archive done"}
+{"ts":"2026-11-21T15:00:00+01:00","change":"add-export-button","from":"Ready to merge","to":"Integrated, awaiting deploy","by":"human"}
+{"ts":"2026-11-24T10:00:00+01:00","change":"add-export-button","from":"Integrated, awaiting deploy","to":"In production","by":"human"}
+{"type":"usage","ts":"2026-11-21T09:40:00+01:00","change":"add-export-button","role":"reviewer","state":"In review","tokens":12000,"source":"platform"}
+{"type":"event","ts":"2026-11-25T10:00:00+01:00","change":"add-export-button","event":"revert"}
